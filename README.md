@@ -41,6 +41,7 @@ hook:
 - [bash >=4.0](https://www.gnu.org/software/bash/)
 - [curl](https://curl.se/)
 - [jq](https://jqlang.github.io/jq/)
+- [pre-commit >=2.9.0](https://pre-commit.com/)
 
 ## Hooks
 
@@ -60,6 +61,18 @@ repos:
     rev: <rev>
     hooks:
       - id: vulncheck-scan
+```
+
+Scan output is shown only when the hook fails. To always show it, set
+`verbose: true` for the hook in your `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/fabasoad/pre-commit-vulncheck
+    rev: <rev>
+    hooks:
+      - id: vulncheck-scan
+        verbose: true
 ```
 
 ## Customization
