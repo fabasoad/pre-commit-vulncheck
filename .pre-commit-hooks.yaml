@@ -11,4 +11,4 @@
   files: (^|/)(package(-lock)?\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-(lock\.yaml|workspace\.yaml)|bun\.lockb?|pom\.xml|build\.gradle(\.kts)?|gradle\.lockfile|build\.sbt|[^/]*requirements[^/]*\.txt|Pipfile(\.lock)?|setup\.py|pyproject\.toml|(poetry|uv)\.lock|Gemfile(\.lock)?|[^/]*\.gemspec|go\.(mod|sum)|Cargo\.(toml|lock)|composer\.(json|lock)|[^/]*\.(csproj|fsproj|vbproj|sln|deps\.json)|packages\.(config|lock\.json)|project(\.assets)?\.json|paket\.(dependencies|lock)|Podfile(\.lock)?|Package\.(swift|resolved)|mix\.(exs|lock)|pubspec\.(yaml|lock)|conan(file\.(txt|py)|\.lock)|rebar\.(config|lock)|stack\.yaml(\.lock)?|[^/]*\.cabal|\.terraform\.lock\.hcl|[^/]*\.(jar|war|ear|par|sar|nar|jpi|hpi|whl|egg|gem|apk|deb|rpm))$
   # yamllint enable rule:line-length
   types: [file]
-  minimum_pre_commit_version: '2.9.0'
+  minimum_pre_commit_version: "2.9.0"
