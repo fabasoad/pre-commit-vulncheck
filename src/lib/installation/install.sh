@@ -1,5 +1,12 @@
 #!/usr/bin/env sh
 
+_fetch_latest_version() {
+  curl -s "https://api.github.com/repos/${_UPSTREAM_FULL_REPO_NAME}/releases/latest" \
+    | grep '"tag_name":' \
+    | sed -E 's/.*"([^"]+)".*/\1/' \
+    | sed 's/v//'
+}
+
 download_vulncheck() {
   version="${1}"
   os="$(uname -s)"
@@ -39,20 +46,32 @@ install() {
       fabasoad_log "error" "${err_msg}"
       exit 1
     fi
-    vulncheck_path="${CONFIG_CACHE_APP_BIN_DIR}/vulncheck"
+    version="${PRE_COMMIT_VULNCHECK_VULNCHECK_VERSION}"
+    if [ "${version}" = "latest" ]; then
+      version="$(_fetch_latest_version)"
+    fi
+    if [ -z "${version}" ]; then
+      fabasoad_log "error" "Failed to fetch the latest Vulncheck version."
+      exit 1
+    fi
+    # Cache file name is keyed by version, so that a binary cached for one
+    # Vulncheck version is never reused when another version is requested
+    vulncheck_path="${CONFIG_CACHE_APP_BIN_DIR}/vulncheck-${version}"
     mkdir -p "${CONFIG_CACHE_APP_BIN_DIR}"
     if [ -f "${vulncheck_path}" ]; then
       fabasoad_log "debug" "Vulncheck is found at ${vulncheck_path}. Installation skipped"
     else
-      version="${PRE_COMMIT_VULNCHECK_VULNCHECK_VERSION}"
-      if [ "${version}" = "latest" ]; then
-        version="$(curl -s "https://api.github.com/repos/${_UPSTREAM_FULL_REPO_NAME}/releases/latest" \
-          | grep '"tag_name":' \
-          | sed -E 's/.*"([^"]+)".*/\1/' \
-          | sed 's/v//')"
-      fi
       fabasoad_log "debug" "Vulncheck is not found. Downloading ${version} version..."
+      # The release archive contains the binary as "vulncheck", so remove
+      # any stale copy first and rename the extracted binary to the
+      # version-keyed cache path afterwards
+      rm -f "${CONFIG_CACHE_APP_BIN_DIR}/vulncheck"
       download_vulncheck "${version}"
+      if [ ! -f "${CONFIG_CACHE_APP_BIN_DIR}/vulncheck" ]; then
+        fabasoad_log "error" "Failed to download Vulncheck ${version} version."
+        exit 1
+      fi
+      mv "${CONFIG_CACHE_APP_BIN_DIR}/vulncheck" "${vulncheck_path}"
       fabasoad_log "debug" "Downloading completed"
     fi
   fi
