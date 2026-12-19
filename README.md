@@ -29,9 +29,11 @@
 ## How it works?
 
 At first hook tries to use globally installed [vulncheck](https://github.com/vulncheck-oss/cli)
-CLI. And if it doesn't exist then hook installs `vulncheck` into a
+CLI. And if it doesn't exist then hook installs `vulncheck-<version>` into a
 `.fabasoad/pre-commit-vulncheck` temporary directory that will be removed after
-scanning is completed.
+scanning is completed. Cached files are keyed by version, so requesting another
+[Vulncheck version](#vulncheck-version) downloads that version instead of
+reusing a stale cache.
 
 ## Prerequisites
 
@@ -187,8 +189,9 @@ is not globally installed, otherwise globally installed `vulncheck` takes preced
 With this parameter you can choose either to keep cache directory (`.fabasoad/pre-commit-vulncheck`),
 or to remove it. By default, it removes cache directory. With `false` parameter
 cache directory will not be removed which means that if `vulncheck` is not installed
-globally every subsequent run won't download `vulncheck` again. Don't forget to
-add cache directory into the `.gitignore` file.
+globally every subsequent run won't download `vulncheck` again, as long as the
+requested version does not change. Don't forget to add cache directory into the
+`.gitignore` file.
 
 - Parameter name: `--clean-cache`
 - Environment variable: `PRE_COMMIT_VULNCHECK_CLEAN_CACHE`
